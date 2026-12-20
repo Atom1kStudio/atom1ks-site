@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATOM1KS STUDIO — Игры и приложения</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070312;
+      --cyan: #00f0ff;
+      --purple: #a855f7;
+      --pink: #ec4899;
+      --text: #f3f0ff;
+      --muted: #a79bc8;
+      --card: rgba(18, 10, 40, 0.72);
+      --border: rgba(0, 240, 255, 0.22);
+      --glow: 0 0 28px rgba(0, 240, 255, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.22), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(0, 240, 255, 0.14), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black 30%, transparent 85%);
+      z-index: 0;
+    }
+
+    .container { width: min(1180px, 92%); margin: 0 auto; position: relative; z-index: 1; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 3, 18, 0.75);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.14);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-badge {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: radial-gradient(circle, rgba(168,85,247,0.35), rgba(0,240,255,0.15));
+      border: 2px solid var(--cyan);
+      box-shadow: var(--glow);
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      color: var(--cyan);
+      font-size: 18px;
+    }
+    .brand-name {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 16px;
+    }
+    .brand-name span { color: var(--cyan); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.08);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: 0.22s;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #05020d;
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(168, 85, 247, 0.55); }
+
+    .btn-outline {
+      background: rgba(0, 240, 255, 0.06);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+    }
+    .btn-outline:hover { background: rgba(0, 240, 255, 0.14); transform: translateY(-2px); }
+
+    .hero {
+      padding: 70px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .hero-banner {
+      width: min(860px, 100%);
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 0 auto 34px;
+      border: 1px solid var(--border);
+      box-shadow: 0 0 50px rgba(124, 58, 237, 0.35);
+      background: #0a0518;
+      min-height: 200px;
+      display: grid;
+      place-items: center;
+    }
+    .hero-banner img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .hero-banner .fallback {
+      padding: 50px 20px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(26px, 6vw, 52px);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      background: linear-gradient(90deg, var(--cyan), #fff, var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(0,240,255,0.45));
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(28px, 5vw, 48px);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      text-shadow: 0 0 24px rgba(0, 240, 255, 0.28);
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    section { padding: 54px 0; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(22px, 3vw, 32px);
+      letter-spacing: 0.04em;
+    }
+    .section-head p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .filter-btn {
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: #05020d;
+      background: var(--cyan);
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0,240,255,0.35);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .game-card {
+      background: var(--card);
+      border: 1px solid rgba(168, 85, 247, 0.22);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.25s;
+      position: relative;
+    }
+    .game-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--cyan);
+      box-shadow: 0 12px 40px rgba(0, 240, 255, 0.14);
+    }
+    .game-cover {
+      height: 165px;
+      display: grid;
+      place-items: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 24px;
+      letter-spacing: 0.08em;
+      position: relative;
+      overflow: hidden;
+    }
+    .game-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 10%, rgba(7,3,18,0.65) 100%);
+    }
+    .cover-orbita { background: linear-gradient(135deg, #071b3a, #0ea5e9, #7c3aed); }
+    .cover-neon { background: linear-gradient(135deg, #2b0538, #ec4899, #00f0ff); }
+    .cover-rubezh { background: linear-gradient(135deg, #1a0d0d, #b45309, #991b1b); }
+
+    .badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(7,3,18,0.78);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .badge.app { border-color: #22d3ee; color: #7dd3fc; }
+    .badge.game { border-color: #f472b6; color: #f9a8d4; }
+    .badge.sponsor { border-color: var(--purple); color: #c4b5fd; }
+
+    .game-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .game-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .game-desc { color: var(--muted); font-size: 14px; line-height: 1.55; flex: 1; }
+    .game-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .chip {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+    .game-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .game-actions .btn { flex: 1; padding: 10px 12px; font-size: 13px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 0 34px rgba(124, 58, 237, 0.12);
+    }
+    .panel h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+    .panel p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+
+    .faq-item {
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: rgba(255,255,255,0.025);
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: inherit;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 16px 14px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-q { color: var(--cyan); }
+
+    form { display: flex; flex-direction: column; gap: 12px; }
+    input, select, textarea {
+      width: 100%;
+      background: rgba(7, 3, 18, 0.8);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.14);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .form-note { font-size: 12px; color: var(--muted); }
+
+    .max-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(0,240,255,0.08), rgba(168,85,247,0.12));
+      border: 1px solid rgba(0,240,255,0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sponsors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .sponsor-slot {
+      border: 1px dashed rgba(168,85,247,0.45);
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
+    }
+    .sponsor-slot strong {
+      display: block;
+      color: var(--text);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 28px 0;
+      border-top: 1px solid rgba(0, 240, 255, 0.14);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+
+    @media (max-width: 820px) {
+      .two-col { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding-top: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand">
+      <div class="brand-badge">A1</div>
+      <div class="brand-name">ATOM<span>1KS</span> STUDIO</div>
+    </a>
+    <nav class="nav-links">
+      <a href="#games">Игры и приложения</a>
+      <a href="#sponsors">Спонсоры</a>
+      <a href="#support">Поддержка</a>
+      <a href="#about">О студии</a>
+    </nav>
+    <a href="#support" class="btn btn-primary">Поддержка</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero" id="about">
+    <div class="hero-banner">
+      <img src="banner.jpg" alt="ATOM1KS STUDIO" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <div class="fallback" style="display:none;">ATOM1KS STUDIO</div>
+    </div>
+    <h1>Игры и приложения от <span>ATOM1KS</span></h1>
+    <p>
+      ATOM1KS STUDIO — независимая команда разработчиков. Здесь можно скачать наши игры и приложения
+      для Windows 10/11, найти проекты партнёров и получить поддержку.
+    </p>
+    <div class="hero-actions">
+      <a href="#games" class="btn btn-primary">Скачать</a>
+      <a href="#support" class="btn btn-outline">Задать вопрос</a>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="section-head">
+      <div>
+        <h2>Игры и приложения</h2>
+        <p>Наши релизы и проекты спонсоров/партнёров · только Windows 10 / 11</p>
+      </div>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="game">Игры</button>
+      <button class="filter-btn" data-filter="app">Приложения</button>
+      <button class="filter-btn" data-filter="sponsor">Спонсоры</button>
+    </div>
+
+    <div class="games-grid" id="gamesGrid">
+
+      <!-- Orbita — приложение -->
+      <article class="game-card" data-type="app">
+        <div class="game-cover cover-orbita">
+          <span class="badge app">Приложение</span>
+          ORBITA
+        </div>
+        <div class="game-body">
+          <h3 class="game-title">Orbita</h3>
+          <p class="game-desc">
+            Приложение для тех, кто любит слушать музыку, смотреть фильмы, писать и читать книги,
+            а также слушать аудиокниги.
+          </p>
+          <div class="game-meta">
+            <span class="chip">Windows 10 / 11</span>
+            <span class="chip">Приложение</span>
+            <span class="chip">Бесплатно</span>
+          </div>
+          <div class="game-actions">
+            <a href="https://disk.yandex.ru/d/wO5CdPLVco-fuQ" target="_blank" rel="noopener" class="btn btn-primary">Скачать</a>
+            <button class="btn btn-outline" onclick="askAbout('Orbita')">Поддержка</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Neon Drive — игра -->
+      <article class="game-card" data-type="game">
+        <div class="game-cover cover-neon">
+          <span class="badge game">Игра</span>
+          NEON DRIVE
+        </div>
+        <div class="game-body">
+          <h3 class="game-title">Neon Drive</h3>
+          <p class="game-desc">
+            Катайся на крутых машинах, уезжай от копов и стреляй по ним, зарабатывай очки и проходи
+            миссии в неоне.
+          </p>
+          <div class="game-meta">
+            <span class="chip">Windows 10 / 11</span>
+            <span class="chip">Игра</span>
+            <span class="chip">Бесплатно</span>
+          </div>
+          <div class="game-actions">
+            <a href="https://disk.yandex.ru/d/IOv6F_2OHKHH5A" target="_blank" rel="noopener" class="btn btn-primary">Скачать</a>
+            <button class="btn btn-outline" onclick="askAbout('Neon Drive')">Поддержка</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Стальной Рубеж — игра -->
+      <article class="game-card" data-type="game">
+        <div class="game-cover cover-rubezh">
+          <span class="badge game">Игра</span>
+          СТАЛЬНОЙ РУБЕЖ
+        </div>
+        <div class="game-body">
+          <h3 class="game-title">Стальной Рубеж</h3>
+          <p class="game-desc">
+            Отстреливайся от врагов и переживай волны.
+          </p>
+          <div class="game-meta">
+            <span class="chip">Windows 10 / 11</span>
+            <span class="chip">Игра</span>
+            <span class="chip">Бесплатно</span>
+          </div>
+          <div class="game-actions">
+            <a href="https://disk.yandex.ru/d/7S2nkS0rSco-8w" target="_blank" rel="noopener" class="btn btn-primary">Скачать</a>
+            <button class="btn btn-outline" onclick="askAbout('Стальной Рубеж')">Поддержка</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Место под игру спонсора -->
+      <article class="game-card" data-type="sponsor">
+        <div class="game-cover cover-neon">
+          <span class="badge sponsor">Спонсоры</span>
+          SPONSOR
+        </div>
+        <div class="game-body">
+          <h3 class="game-title">Место для игры спонсора</h3>
+          <p class="game-desc">
+            Здесь появится игра партнёра после согласования. Раздел уже готов к добавлению.
+          </p>
+          <div class="game-meta">
+            <span class="chip">Партнёры</span>
+            <span class="chip">Скоро</span>
+          </div>
+          <div class="game-actions">
+            <a href="#sponsors" class="btn btn-outline" style="flex:1">Стать спонсором</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="sponsors">
+    <div class="section-head">
+      <div>
+        <h2>Спонсоры и партнёры</h2>
+        <p>Пока раздел только запускается — приглашаем партнёров</p>
+      </div>
+      <a href="#support" class="btn btn-outline">Написать нам</a>
+    </div>
+    <div class="sponsors-grid">
+      <div class="sponsor-slot">
+        <strong>Ваш логотип</strong>
+        Здесь может быть ваш проект или бренд
+      </div>
+      <div class="sponsor-slot">
+        <strong>Игра партнёра</strong>
+        Разместим с разрешения правообладателя
+      </div>
+      <div class="sponsor-slot">
+        <strong>Инфопартнёр</strong>
+        Анонсы, стримы, сообщество
+      </div>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="section-head">
+      <div>
+        <h2>Поддержка</h2>
+        <p>Поможем с запуском, багами и скачиванием · связь через MAX</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>Частые вопросы</h3>
+        <p>Сначала посмотри здесь — возможно, ответ уже есть.</p>
+
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Игра или приложение не запускается — что делать?
+            <span>+</span>
+          </button>
+          <div class="faq-a">
+            Проверь, что скачал полный архив и распаковал его в отдельную папку. Запускай файл от имени администратора,
+            установи актуальные драйверы видеокарты и Visual C++ Redistributable. Если не помогло — напиши нам в MAX
+            с указанием ОС и текста ошибки.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Антивирус ругается на файл
+            <span>+</span>
+          </button>
+          <div class="faq-a">
+            Иногда антивирусы ошибочно реагируют на новые сборки. Если файл скачан с нашего официального сайта —
+            можно добавить папку в исключения. При сомнениях напиши нам, проверим сборку.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Под какие системы подходят игры и приложения?
+            <span>+</span>
+          </button>
+          <div class="faq-a">
+            Сейчас все проекты ATOM1KS STUDIO работают только под Windows 10 и Windows 11.
+            Версии для других систем не выпускались.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Игры и приложения платные?
+            <span>+</span>
+          </button>
+          <div class="faq-a">
+            Наши текущие проекты — Orbita, Neon Drive и Стальной Рубеж — бесплатные.
+            Если появятся платные версии или DLC, мы явно укажем это на карточке.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Как стать спонсором или добавить свою игру?
+            <span>+</span>
+          </button>
+          <div class="faq-a">
+            Напиши нам в MAX, укажи название проекта и ссылку. Мы свяжемся и согласуем размещение.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Написать в поддержку</h3>
+        <p>Опиши проблему — форма сформирует готовое сообщение, которое можно отправить нам в MAX.</p>
+
+        <form id="supportForm" onsubmit="sendSupport(event)">
+          <input type="text" id="name" placeholder="Твоё имя или ник" required />
+          <select id="game">
+            <option value="Orbita">Orbita (приложение)</option>
+            <option value="Neon Drive">Neon Drive (игра)</option>
+            <option value="Стальной Рубеж">Стальной Рубеж (игра)</option>
+            <option value="Другое / спонсорство">Другое / спонсорство</option>
+          </select>
+          <textarea id="message" placeholder="Что случилось? ОС (Windows 10/11), версия, текст ошибки, скриншот..."></textarea>
+          <button type="submit" class="btn btn-primary">Сформировать обращение</button>
+          <div class="form-note">Сайт без серверной части: сообщение копируется в буфер, затем открывается чат MAX.</div>
+        </form>
+
+        <div class="max-box">
+          <div>
+            <strong>Связь в MAX</strong>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px;">Основной канал поддержки студии</div>
+          </div>
+          <a class="btn btn-outline"
+             href="https://max.ru/join/L5Rit60wtTuKwTa2AY-Xoa6jhZpE3chhFNyxol4NeuI"
+             target="_blank" rel="noopener">Открыть MAX</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div>© <span id="year"></span> ATOM1KS STUDIO. Все игры и приложения принадлежат их авторам.</div>
+    <div>
+      <a href="#support">Поддержка</a> ·
+      <a href="#games">Игры и приложения</a> ·
+      <a href="#sponsors">Спонсоры</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.game-card').forEach(card => {
+        const show = filter === 'all' || card.dataset.type === filter;
+        card.style.display = show ? 'flex' : 'none';
+      });
+    });
+  });
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const span = btn.querySelector('span');
+    item.classList.toggle('open');
+    span.textContent = item.classList.contains('open') ? '−' : '+';
+  }
+
+  function askAbout(item) {
+    document.getElementById('game').value = item;
+    document.getElementById('support').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => document.getElementById('message').focus(), 450);
+  }
+
+  function sendSupport(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const game = document.getElementById('game').value;
+    const message = document.getElementById('message').value.trim();
+
+    const text = `Обращение в поддержку ATOM1KS STUDIO\nИмя: ${name}\nТема: ${game}\nОписание: ${message}`;
+
+    const maxLink = 'https://max.ru/join/L5Rit60wtTuKwTa2AY-Xoa6jhZpE3chhFNyxol4NeuI';
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Текст обращения скопирован! Вставь его в чат MAX — сейчас откроется MAX.');
+        window.open(maxLink, '_blank');
+      }).catch(() => {
+        prompt('Скопируй текст обращения и отправь в MAX:', text);
+        window.open(maxLink, '_blank');
+      });
+    } else {
+      prompt('Скопируй текст обращения и отправь в MAX:', text);
+      window.open(maxLink, '_blank');
+    }
+  }
+</script>
+</body>
+</html>
