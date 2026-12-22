@@ -285,6 +285,7 @@
     .cover-orbita { background: linear-gradient(135deg, #071b3a, #0ea5e9, #7c3aed); }
     .cover-neon { background: linear-gradient(135deg, #2b0538, #ec4899, #00f0ff); }
     .cover-rubezh { background: linear-gradient(135deg, #1a0d0d, #b45309, #991b1b); }
+    .cover-robot { background: linear-gradient(135deg, #0a3d2e, #10b981, #06b6d4); }
 
     .badge {
       position: absolute;
@@ -585,6 +586,30 @@
         </div>
       </article>
 
+      <!-- Робот Курьер — игра -->
+      <article class="game-card" data-type="game">
+        <div class="game-cover cover-robot">
+          <span class="badge game">Игра</span>
+          РОБОТ КУРЬЕР
+        </div>
+        <div class="game-body">
+          <h3 class="game-title">Робот Курьер</h3>
+          <p class="game-desc">
+            Ты — межгалактический робот-курьер. Собирай мини-ядра, доставляй их на базу
+            и защищай базу от боссов и вражеских роботов.
+          </p>
+          <div class="game-meta">
+            <span class="chip">Windows 10 / 11</span>
+            <span class="chip">v1.0</span>
+            <span class="chip">Бесплатно</span>
+          </div>
+          <div class="game-actions">
+            <a href="https://disk.yandex.ru/d/4yvnYthTS7npZA" target="_blank" rel="noopener" class="btn btn-primary">EXE · Windows</a>
+            <button class="btn btn-outline" onclick="askAbout('Робот Курьер')">Поддержка</button>
+          </div>
+        </div>
+      </article>
+
       <!-- Место под игру спонсора -->
       <article class="game-card" data-type="sponsor">
         <div class="game-cover cover-neon">
@@ -686,7 +711,7 @@
             <span>+</span>
           </button>
           <div class="faq-a">
-            Наши текущие проекты — Orbita, Neon Drive и Стальной Рубеж — бесплатные.
+            Наши текущие проекты — Orbita, Neon Drive, Стальной Рубеж и Робот Курьер — бесплатные.
             Если появятся платные версии или DLC, мы явно укажем это на карточке.
           </div>
         </div>
@@ -712,6 +737,7 @@
             <option value="Orbita">Orbita (приложение)</option>
             <option value="Neon Drive">Neon Drive (игра)</option>
             <option value="Стальной Рубеж">Стальной Рубеж (игра)</option>
+            <option value="Робот Курьер">Робот Курьер (игра)</option>
             <option value="Другое / спонсорство">Другое / спонсорство</option>
           </select>
           <textarea id="message" placeholder="Что случилось? ОС (Windows 10/11), версия, текст ошибки, скриншот..."></textarea>
