@@ -327,10 +327,11 @@
     }
     .game-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       margin-top: 4px;
     }
-    .game-actions .btn { flex: 1; padding: 10px 12px; font-size: 13px; }
+    .game-actions .btn { flex: 1 1 120px; padding: 10px 12px; font-size: 13px; }
 
     .two-col {
       display: grid;
@@ -490,7 +491,7 @@
     <h1>Игры и приложения от <span>ATOM1KS</span></h1>
     <p>
       ATOM1KS STUDIO — независимая команда разработчиков. Здесь можно скачать наши игры и приложения
-      для Windows 10/11, найти проекты партнёров и получить поддержку.
+      для Windows 10/11 и Android, найти проекты партнёров и получить поддержку.
     </p>
     <div class="hero-actions">
       <a href="#games" class="btn btn-primary">Скачать</a>
@@ -502,7 +503,7 @@
     <div class="section-head">
       <div>
         <h2>Игры и приложения</h2>
-        <p>Наши релизы и проекты спонсоров/партнёров · только Windows 10 / 11</p>
+        <p>Наши релизы и проекты спонсоров/партнёров · Windows 10 / 11 и Android</p>
       </div>
     </div>
 
@@ -596,16 +597,17 @@
           <h3 class="game-title">Робот Курьер</h3>
           <p class="game-desc">
             Ты — межгалактический робот-курьер. Собирай мини-ядра, доставляй их на базу
-            и защищай базу от боссов и вражеских роботов.
+            и защищай базу от боссов и вражеских роботов. Доступно для Android и Windows.
           </p>
           <div class="game-meta">
+            <span class="chip">Android</span>
             <span class="chip">Windows 10 / 11</span>
             <span class="chip">v1.0</span>
             <span class="chip">Бесплатно</span>
           </div>
           <div class="game-actions">
+            <a href="https://disk.yandex.ru/d/SuokN-yIvioNiw" target="_blank" rel="noopener" class="btn btn-primary">APK · Android</a>
             <a href="https://disk.yandex.ru/d/4yvnYthTS7npZA" target="_blank" rel="noopener" class="btn btn-primary">EXE · Windows</a>
-            <button class="btn btn-outline" onclick="askAbout('Робот Курьер')">Поддержка</button>
           </div>
         </div>
       </article>
@@ -700,7 +702,7 @@
             <span>+</span>
           </button>
           <div class="faq-a">
-            Сейчас все проекты ATOM1KS STUDIO работают только под Windows 10 и Windows 11.
+            Сейчас проекты ATOM1KS STUDIO работают под Windows 10 и Windows 11, а «Робот Курьер» также доступен для Android (APK).
             Версии для других систем не выпускались.
           </div>
         </div>
@@ -740,7 +742,7 @@
             <option value="Робот Курьер">Робот Курьер (игра)</option>
             <option value="Другое / спонсорство">Другое / спонсорство</option>
           </select>
-          <textarea id="message" placeholder="Что случилось? ОС (Windows 10/11), версия, текст ошибки, скриншот..."></textarea>
+          <textarea id="message" placeholder="Что случилось? ОС (Windows 10/11, Android), версия, текст ошибки, скриншот..."></textarea>
           <button type="submit" class="btn btn-primary">Сформировать обращение</button>
           <div class="form-note">Сайт без серверной части: сообщение копируется в буфер, затем открывается чат MAX.</div>
         </form>
