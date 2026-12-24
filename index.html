@@ -493,8 +493,17 @@
 
     @media (max-width: 820px) {
       .two-col { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
       .hero { padding-top: 44px; }
+      .nav { flex-wrap: wrap; }
+      .nav-links {
+        display: flex;
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        padding-top: 4px;
+        border-top: 1px solid rgba(0, 240, 255, 0.1);
+      }
+      .nav-links a { padding: 8px 10px; font-size: 13px; }
     }
   </style>
 </head>
@@ -854,7 +863,7 @@
     const item = btn.closest('.faq-item');
     const span = btn.querySelector('span');
     item.classList.toggle('open');
-    span.textContent = item.classList.contains('open') ? '−' : '+';
+    span.textContent = item.classList.contains('open') ? '\u2212' : '+';
   }
 
   function askAbout(item) {
