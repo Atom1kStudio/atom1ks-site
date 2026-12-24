@@ -738,7 +738,7 @@
     if (value === 'ATOM1KS-KING') {
       rewards = SPECIAL_REWARDS;
     } else if (value === 'NEON2026') {
-      rewards = SPECIAL_REWARDS.filter(r => r.game === 'Neon Drive');
+      rewards = [{ game: 'Neon Drive', code: 'NEON2027' }];
     } else if (value === 'NEON2026-PROMO') {
       rewards = [{ game: 'Neon Drive', code: 'NEON2027' }];
     }
