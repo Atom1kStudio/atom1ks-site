@@ -464,6 +464,138 @@
       margin-bottom: 6px;
     }
 
+    /* ===== НОВЫЕ СТИЛИ ДЛЯ ПРОМО ===== */
+    .promo-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .promo-game-block {
+      padding: 8px 0;
+    }
+    .promo-game-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--cyan);
+      margin-bottom: 14px;
+      letter-spacing: 0.04em;
+    }
+    .promo-list-compact {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .promo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid rgba(168,85,247,0.22);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.02);
+    }
+    .promo-item .code {
+      font-family: 'Orbitron', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.04em;
+      word-break: break-all;
+    }
+    .promo-item .reward {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .promo-item .reward b { color: #fbbf24; }
+    .promo-empty {
+      color: var(--muted);
+      font-size: 14px;
+      font-style: italic;
+      padding: 8px 0;
+    }
+    .promo-divider {
+      height: 1px;
+      background: rgba(0, 240, 255, 0.2);
+      margin: 22px 0;
+    }
+    .special-promo-block {
+      padding: 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(0,240,255,0.06), rgba(168,85,247,0.1));
+      border: 1px solid rgba(0,240,255,0.3);
+    }
+    .special-promo-block h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .special-promo-block p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .special-promo-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .special-promo-form input {
+      flex: 1 1 220px;
+    }
+    .special-promo-result {
+      display: none;
+    }
+    .special-promo-result.show {
+      display: block;
+    }
+    .special-result-error {
+      color: #ff9ad5;
+      font-size: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(236,72,153,0.1);
+      border: 1px solid rgba(236,72,153,0.4);
+    }
+    .special-result-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .special-result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(0,240,255,0.3);
+    }
+    .special-result-item .game-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .special-result-item .special-code {
+      font-family: 'Orbitron', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffd700;
+      text-shadow: 0 0 14px rgba(255,215,0,0.5);
+      word-break: break-all;
+    }
+    .special-result-item button {
+      flex-shrink: 0;
+    }
+
     footer {
       margin-top: 40px;
       padding: 28px 0;
@@ -495,6 +627,7 @@
       .two-col { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .hero { padding-top: 44px; }
+      .special-promo-form { flex-direction: column; }
     }
   </style>
 </head>
@@ -508,6 +641,7 @@
     </a>
     <nav class="nav-links">
       <a href="#games">Игры и приложения</a>
+      <a href="#promo">Промокоды</a>
       <a href="#sponsors">Спонсоры</a>
       <a href="#support">Поддержка</a>
       <a href="#about">О студии</a>
@@ -672,6 +806,71 @@
     </div>
   </section>
 
+  <!-- ===== НОВЫЙ ОТДЕЛ ПРОМО ===== -->
+  <section id="promo">
+    <div class="section-head">
+      <div>
+        <h2>Промо</h2>
+        <p>Промокоды для наших игр и особые коды</p>
+      </div>
+    </div>
+
+    <div class="promo-sections">
+
+      <!-- Neon Drive -->
+      <div class="promo-game-block">
+        <h3 class="promo-game-title">Neon Drive</h3>
+        <div class="promo-list-compact">
+          <div class="promo-item"><span class="code">NEON-0009-Y5C9</span><span class="reward"><b>+25 000</b> / +30 💎</span></div>
+          <div class="promo-item"><span class="code">NEON-0001-4673</span><span class="reward"><b>+10 000</b> / +15 💎</span></div>
+          <div class="promo-item"><span class="code">NEON-0003-V2HH</span><span class="reward"><b>+5 000</b> / +5 💎</span></div>
+          <div class="promo-item"><span class="code">NEON-0002-AR8B</span><span class="reward"><b>+3 000</b> / +5 💎</span></div>
+          <div class="promo-item"><span class="code">NEON-0013-NFFH</span><span class="reward"><b>+2 500</b> / +10 💎</span></div>
+          <div class="promo-item"><span class="code">NEON-0017-MBGY</span><span class="reward"><b>+1 500</b> / +2 💎</span></div>
+        </div>
+        <a href="./promo.html" class="btn btn-outline">Все 100 промокодов Neon Drive →</a>
+      </div>
+
+      <div class="promo-divider"></div>
+
+      <!-- Orbita -->
+      <div class="promo-game-block">
+        <h3 class="promo-game-title">Orbita</h3>
+        <p class="promo-empty">Промокоды для этого приложения скоро появятся.</p>
+      </div>
+
+      <div class="promo-divider"></div>
+
+      <!-- Стальной Рубеж -->
+      <div class="promo-game-block">
+        <h3 class="promo-game-title">Стальной Рубеж</h3>
+        <p class="promo-empty">Промокоды для этой игры скоро появятся.</p>
+      </div>
+
+      <div class="promo-divider"></div>
+
+      <!-- Робот Курьер -->
+      <div class="promo-game-block">
+        <h3 class="promo-game-title">Робот Курьер</h3>
+        <p class="promo-empty">Промокоды для этой игры скоро появятся.</p>
+      </div>
+
+      <div class="promo-divider"></div>
+
+      <!-- Особый промокод -->
+      <div class="special-promo-block">
+        <h3>Особый промокод</h3>
+        <p>Введи специальный промокод, чтобы получить особый промокод для игры.</p>
+        <form class="special-promo-form" onsubmit="getSpecialPromo(event)">
+          <input type="text" id="specialPromoInput" placeholder="Введи спец. промокод" autocomplete="off" required />
+          <button type="submit" class="btn btn-primary">Получить</button>
+        </form>
+        <div class="special-promo-result" id="specialPromoResult"></div>
+      </div>
+
+    </div>
+  </section>
+
   <section id="sponsors">
     <div class="section-head">
       <div>
@@ -819,6 +1018,7 @@
     <div>
       <a href="#support">Поддержка</a> ·
       <a href="#games">Игры и приложения</a> ·
+      <a href="#promo">Промокоды</a> ·
       <a href="#sponsors">Спонсоры</a>
     </div>
   </div>
@@ -873,6 +1073,71 @@
     } else {
       prompt('Скопируй текст обращения и отправь в MAX:', text);
       window.open(maxLink, '_blank');
+    }
+  }
+
+  // ===== ОСОБЫЕ ПРОМОКОДЫ =====
+  const SPECIAL_REWARDS = [
+    { game: 'Orbita', code: 'ORBITA-GOLD-2026' },
+    { game: 'Neon Drive', code: 'NEON-GOLD-2026' },
+    { game: 'Стальной Рубеж', code: 'RUBEZH-GOLD-2026' },
+    { game: 'Робот Курьер', code: 'ROBOT-GOLD-2026' },
+  ];
+
+  function getSpecialPromo(e) {
+    e.preventDefault();
+    const input = document.getElementById('specialPromoInput');
+    const result = document.getElementById('specialPromoResult');
+    const value = input.value.trim().toUpperCase();
+
+    result.className = 'special-promo-result show';
+    result.innerHTML = '';
+
+    let rewards = null;
+
+    if (value === 'ATOM1KS-KING') {
+      rewards = SPECIAL_REWARDS;
+    } else if (value === 'NEON2026') {
+      rewards = SPECIAL_REWARDS.filter(r => r.game === 'Neon Drive');
+    }
+
+    if (!rewards) {
+      result.innerHTML = '<div class="special-result-error">Спец. промокод не найден. Проверь написание.</div>';
+      return;
+    }
+
+    result.innerHTML = `
+      <div class="special-result-list">
+        ${rewards.map(r => `
+          <div class="special-result-item">
+            <div>
+              <div class="game-name">${r.game}</div>
+              <div class="special-code">${r.code}</div>
+            </div>
+            <button class="btn btn-outline" onclick="copySpecialCode('${r.code}', this)">Скопировать</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    input.value = '';
+  }
+
+  function copySpecialCode(code, btn) {
+    const done = () => {
+      const original = btn.textContent;
+      btn.textContent = '✓ Скопировано';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 1600);
+    };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code).then(done).catch(() => {
+        prompt('Скопируй код:', code);
+      });
+    } else {
+      prompt('Скопируй код:', code);
     }
   }
 
