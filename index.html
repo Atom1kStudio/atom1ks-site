@@ -6,7 +6,7 @@
   <title>ATOM1KS STUDIO — Игры и приложения</title>
   <meta name="yandex-verification" content="4fb01ea3af0c2044" />
   <meta name="theme-color" content="#00f0ff" />
-  <meta name="description" content="ATOM1KS STUDIO — бесплатные игры и приложения для Windows 10/11 и Android: Orbita, Neon Drive, Стальной Рубеж, Робот Курьер." />
+  <meta name="description" content="ATOM1KS STUDIO — бесплатные игры и приложения для Windows 10/11 и Android: Orbita, Neon Drive, Стальной Рубеж, Робот Курьер, а также BrakeShoot от спонсора MoonStyle Studio." />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -291,6 +291,7 @@
     .cover-neon { background: linear-gradient(135deg, #2b0538, #ec4899, #00f0ff); }
     .cover-rubezh { background: linear-gradient(135deg, #1a0d0d, #b45309, #991b1b); }
     .cover-robot { background: linear-gradient(135deg, #0a3d2e, #10b981, #06b6d4); }
+    .cover-sponsor { background: linear-gradient(135deg, #0f172a, #3b82f6, #1e3a8a); }
 
     .badge {
       position: absolute;
@@ -444,24 +445,59 @@
 
     .sponsors-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
       margin-top: 16px;
     }
-    .sponsor-slot {
-      border: 1px dashed rgba(168,85,247,0.45);
-      border-radius: 16px;
-      padding: 24px 18px;
-      text-align: center;
-      color: var(--muted);
-      background: rgba(255,255,255,0.02);
+    .sponsor-card {
+      background: var(--card);
+      border: 1px solid rgba(168,85,247,0.3);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: 0.25s;
     }
-    .sponsor-slot strong {
-      display: block;
-      color: var(--text);
+    .sponsor-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,240,255,0.12);
+    }
+    .sponsor-logo {
+      width: 100%;
+      height: 140px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(59,130,246,0.25), rgba(168,85,247,0.25));
+      display: grid;
+      place-items: center;
       font-family: 'Orbitron', sans-serif;
-      font-size: 15px;
-      margin-bottom: 6px;
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-align: center;
+      padding: 10px;
+      overflow: hidden;
+    }
+    .sponsor-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+    .sponsor-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .sponsor-desc { color: var(--muted); font-size: 14px; line-height: 1.5; flex: 1; }
+    .sponsor-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+
+    .sponsor-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px dashed rgba(168,85,247,0.45);
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
     }
 
     footer {
@@ -493,17 +529,8 @@
 
     @media (max-width: 820px) {
       .two-col { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
       .hero { padding-top: 44px; }
-      .nav { flex-wrap: wrap; }
-      .nav-links {
-        display: flex;
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        padding-top: 4px;
-        border-top: 1px solid rgba(0, 240, 255, 0.1);
-      }
-      .nav-links a { padding: 8px 10px; font-size: 13px; }
     }
   </style>
 </head>
@@ -657,23 +684,26 @@
         </div>
       </article>
 
-      <!-- Место под игру спонсора -->
+      <!-- BrakeShoot — игра спонсора MoonStyle Studio -->
       <article class="game-card" data-type="sponsor">
-        <div class="game-cover cover-neon">
-          <span class="badge sponsor">Спонсоры</span>
-          SPONSOR
+        <div class="game-cover cover-sponsor">
+          <span class="badge sponsor">Игра спонсора</span>
+          BRAKESHOOT
         </div>
         <div class="game-body">
-          <h3 class="game-title">Место для игры спонсора</h3>
+          <h3 class="game-title">BrakeShoot</h3>
           <p class="game-desc">
-            Здесь появится игра партнёра после согласования. Раздел уже готов к добавлению.
+            Шутер, где ты сражаешься против нескольких НПС. Версия игры 1.0, скоро выйдет 1.1.
           </p>
           <div class="game-meta">
-            <span class="chip">Партнёры</span>
-            <span class="chip">Скоро</span>
+            <span class="chip">Windows 10 / 11</span>
+            <span class="chip">Шутер</span>
+            <span class="chip">v1.0</span>
+            <span class="chip">Спонсор: MoonStyle Studio</span>
           </div>
           <div class="game-actions">
-            <a href="#sponsors" class="btn btn-outline" style="flex:1">Стать спонсором</a>
+            <a href="https://disk.yandex.ru/d/3QKJKE4VQ93JDA" target="_blank" rel="noopener" class="btn btn-primary">Скачать</a>
+            <a href="#sponsors" class="btn btn-outline">О спонсоре</a>
           </div>
         </div>
       </article>
@@ -685,23 +715,29 @@
     <div class="section-head">
       <div>
         <h2>Спонсоры и партнёры</h2>
-        <p>Пока раздел только запускается — приглашаем партнёров</p>
+        <p>Проекты и игры наших партнёров</p>
       </div>
       <a href="#support" class="btn btn-outline">Написать нам</a>
     </div>
     <div class="sponsors-grid">
-      <div class="sponsor-slot">
-        <strong>Ваш логотип</strong>
-        Здесь может быть ваш проект или бренд
+      <div class="sponsor-card">
+        <div class="sponsor-logo">
+          <!-- Когда загрузишь логотип MoonStyle Studio, назови файл moonstyle.jpg -->
+          <img src="moonstyle.jpg" alt="MoonStyle Studio" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span style="display:none;">MOONSTYLE STUDIO</span>
+        </div>
+        <div class="sponsor-name">MoonStyle Studio</div>
+        <div class="sponsor-desc">
+          Спонсор и партнёр ATOM1KS STUDIO. Разработчик шутера BrakeShoot.
+        </div>
+        <div class="sponsor-links">
+          <a href="https://disk.yandex.ru/d/3QKJKE4VQ93JDA" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:13px;padding:9px 14px;">Скачать BrakeShoot</a>
+          <a href="#games" class="btn btn-outline" style="font-size:13px;padding:9px 14px;">К игре</a>
+        </div>
       </div>
-      <div class="sponsor-slot">
-        <strong>Игра партнёра</strong>
-        Разместим с разрешения правообладателя
-      </div>
-      <div class="sponsor-slot">
-        <strong>Инфопартнёр</strong>
-        Анонсы, стримы, сообщество
-      </div>
+    </div>
+    <div class="sponsor-note">
+      Хочешь стать спонсором или добавить свою игру? Напиши нам — раздел уже готов к добавлению.
     </div>
   </section>
 
@@ -748,7 +784,7 @@
           </button>
           <div class="faq-a">
             Сейчас проекты ATOM1KS STUDIO работают под Windows 10 и Windows 11, а «Робот Курьер» также доступен для Android (APK).
-            Версии для других систем не выпускались.
+            BrakeShoot от MoonStyle Studio — под Windows 10/11.
           </div>
         </div>
 
@@ -758,7 +794,7 @@
             <span>+</span>
           </button>
           <div class="faq-a">
-            Наши текущие проекты — Orbita, Neon Drive, Стальной Рубеж и Робот Курьер — бесплатные.
+            Наши текущие проекты — Orbita, Neon Drive, Стальной Рубеж, Робот Курьер и BrakeShoot — бесплатные.
             Если появятся платные версии или DLC, мы явно укажем это на карточке.
           </div>
         </div>
@@ -795,6 +831,7 @@
             <option value="Neon Drive">Neon Drive (игра)</option>
             <option value="Стальной Рубеж">Стальной Рубеж (игра)</option>
             <option value="Робот Курьер">Робот Курьер (игра)</option>
+            <option value="BrakeShoot (MoonStyle Studio)">BrakeShoot (игра спонсора)</option>
             <option value="Другое / спонсорство">Другое / спонсорство</option>
           </select>
           <textarea id="message" placeholder="Что случилось? ОС (Windows 10/11, Android), версия, текст ошибки, скриншот..."></textarea>
@@ -863,7 +900,7 @@
     const item = btn.closest('.faq-item');
     const span = btn.querySelector('span');
     item.classList.toggle('open');
-    span.textContent = item.classList.contains('open') ? '\u2212' : '+';
+    span.textContent = item.classList.contains('open') ? '−' : '+';
   }
 
   function askAbout(item) {
