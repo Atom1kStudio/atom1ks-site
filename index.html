@@ -6,7 +6,7 @@
   <title>ATOM1KS STUDIO — Игры и приложения</title>
   <meta name="yandex-verification" content="4fb01ea3af0c2044" />
   <meta name="theme-color" content="#00f0ff" />
-  <meta name="description" content="ATOM1KS STUDIO — бесплатные игры и приложения для Windows 10/11 и Android: Orbita, Neon Drive, Стальной Рубеж, Робот Курьер, а также BrakeShoot от спонсора MoonStyle Studio." />
+  <meta name="description" content="ATOM1KS STUDIO — бесплатные игры и приложения для Windows 10/11 и Android: Orbita, Neon Drive, Стальной Рубеж, Робот Курьер, Заметки рыбака, BrakeShoot." />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -292,6 +292,7 @@
     .cover-rubezh { background: linear-gradient(135deg, #1a0d0d, #b45309, #991b1b); }
     .cover-robot { background: linear-gradient(135deg, #0a3d2e, #10b981, #06b6d4); }
     .cover-sponsor { background: linear-gradient(135deg, #0f172a, #3b82f6, #1e3a8a); }
+    .cover-notes { background: linear-gradient(135deg, #0a2a1e, #2a7f8f, #6ab04c); }
 
     .badge {
       position: absolute;
@@ -684,6 +685,31 @@
         </div>
       </article>
 
+      <!-- Заметки рыбака — приложение -->
+      <article class="game-card" data-type="app">
+        <div class="game-cover cover-notes">
+          <span class="badge app">Приложение</span>
+          ЗАМЕТКИ РЫБАКА
+        </div>
+        <div class="game-body">
+          <h3 class="game-title">Заметки рыбака</h3>
+          <p class="game-desc">
+            Справочник рыбака: виды рыб по регионам России, техники ловли, календарь клёва,
+            карта уловистых мест, журнал улова, погода и бот-помощник.
+          </p>
+          <div class="game-meta">
+            <span class="chip">Android</span>
+            <span class="chip">Windows 10 / 11</span>
+            <span class="chip">Приложение</span>
+            <span class="chip">Бесплатно</span>
+          </div>
+          <div class="game-actions">
+            <a href="https://disk.yandex.ru/d/FiKoHFQ5ec1log" target="_blank" rel="noopener" class="btn btn-primary">APK · Android</a>
+            <a href="https://disk.yandex.ru/d/TPV69Y6FAIQC6A" target="_blank" rel="noopener" class="btn btn-primary">EXE · Windows</a>
+          </div>
+        </div>
+      </article>
+
       <!-- BrakeShoot — игра спонсора MoonStyle Studio -->
       <article class="game-card" data-type="sponsor">
         <div class="game-cover cover-sponsor">
@@ -722,7 +748,6 @@
     <div class="sponsors-grid">
       <div class="sponsor-card">
         <div class="sponsor-logo">
-          <!-- Когда загрузишь логотип MoonStyle Studio, назови файл moonstyle.jpg -->
           <img src="moonstyle.jpg" alt="MoonStyle Studio" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
           <span style="display:none;">MOONSTYLE STUDIO</span>
         </div>
@@ -783,7 +808,7 @@
             <span>+</span>
           </button>
           <div class="faq-a">
-            Сейчас проекты ATOM1KS STUDIO работают под Windows 10 и Windows 11, а «Робот Курьер» также доступен для Android (APK).
+            Сейчас проекты ATOM1KS STUDIO работают под Windows 10 и Windows 11, а «Робот Курьер» и «Заметки рыбака» также доступны для Android (APK).
             BrakeShoot от MoonStyle Studio — под Windows 10/11.
           </div>
         </div>
@@ -794,7 +819,7 @@
             <span>+</span>
           </button>
           <div class="faq-a">
-            Наши текущие проекты — Orbita, Neon Drive, Стальной Рубеж, Робот Курьер и BrakeShoot — бесплатные.
+            Наши текущие проекты — Orbita, Neon Drive, Стальной Рубеж, Робот Курьер, Заметки рыбака и BrakeShoot — бесплатные.
             Если появятся платные версии или DLC, мы явно укажем это на карточке.
           </div>
         </div>
@@ -831,6 +856,7 @@
             <option value="Neon Drive">Neon Drive (игра)</option>
             <option value="Стальной Рубеж">Стальной Рубеж (игра)</option>
             <option value="Робот Курьер">Робот Курьер (игра)</option>
+            <option value="Заметки рыбака">Заметки рыбака (приложение)</option>
             <option value="BrakeShoot (MoonStyle Studio)">BrakeShoot (игра спонсора)</option>
             <option value="Другое / спонсорство">Другое / спонсорство</option>
           </select>
